@@ -1,0 +1,30 @@
+AXIOM-W — Proprietary Software
+Copyright (c) 2026 Wheels India Limited. All rights reserved.
+
+This source code, the associated documentation, and any compiled artefacts
+(collectively, the "Software") are the confidential and proprietary property
+of Wheels India Limited and its affiliates. The Software is licensed, not
+sold.
+
+NO LICENSE, EXPRESS OR IMPLIED, IS GRANTED HEREIN. No part of the Software
+may be reproduced, distributed, modified, sublicensed, or used in any form
+or by any means without the prior written consent of Wheels India Limited.
+
+Unauthorised access, copying, modification, distribution, or use of the
+Software is strictly prohibited and may result in civil and/or criminal
+penalties under applicable law (including, without limitation, the Indian
+Copyright Act, 1957, the Indian Patents Act, 1970, and the Information
+Technology Act, 2000).
+
+The Software incorporates third-party open-source components used as
+dependencies through their public APIs. Such components retain their
+respective licenses; see THIRD-PARTY-NOTICES.md for the full attribution
+list.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND WHEELS INDIA LIMITED DISCLAIMS ALL
+WARRANTIES, EXPRESS OR IMPLIED, INCLUDING THE IMPLIED WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+IN NO EVENT SHALL WHEELS INDIA LIMITED BE LIABLE FOR ANY CLAIM, DAMAGES,
+OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+
+For licensing or partnership enquiries, contact: ip@wheelsindia.com

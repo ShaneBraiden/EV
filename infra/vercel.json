@@ -1,0 +1,35 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "buildCommand": "cd frontend && pnpm build",
+    "outputDirectory": "frontend/dist",
+    "installCommand": "corepack enable && cd frontend && pnpm install --frozen-lockfile",
+    "framework": "vite",
+    "functions": {
+        "frontend/api/replay/[kind].ts": {
+            "memory": 256,
+            "maxDuration": 10,
+            "includeFiles": "results/replay/**"
+        }
+    },
+    "rewrites": [
+        {
+            "source": "/api/replay/:kind",
+            "destination": "/frontend/api/replay/:kind"
+        },
+        {
+            "source": "/((?!api/).*)",
+            "destination": "/index.html"
+        }
+    ],
+    "headers": [
+        {
+            "source": "/assets/(.*)",
+            "headers": [
+                {
+                    "key": "Cache-Control",
+                    "value": "public, max-age=31536000, immutable"
+                }
+            ]
+        }
+    ]
+}

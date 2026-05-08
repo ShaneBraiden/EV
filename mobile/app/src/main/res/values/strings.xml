@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AXIOM-W</string>
+    <string name="tab_status">Status</string>
+    <string name="tab_range">Range</string>
+    <string name="tab_tips">Tips</string>
+    <string name="tab_settings">Settings</string>
+</resources>

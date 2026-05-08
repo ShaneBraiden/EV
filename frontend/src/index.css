@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    color-scheme: dark;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+}
+
+/* Tabular numerics — keep KPI numbers stable under animation. */
+.font-mono,
+[data-numeric] {
+    font-feature-settings: "tnum" 1, "lnum" 1;
+}

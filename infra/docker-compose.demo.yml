@@ -1,0 +1,31 @@
+# `make demo` (or `docker compose -f infra/docker-compose.demo.yml up demo`)
+
+services:
+    demo:
+        container_name: axiom-w-demo
+        build:
+            context: ..
+            dockerfile: infra/docker/Dockerfile.demo
+        environment:
+            AXIOM_W_GIT_SHA: ${AXIOM_W_GIT_SHA:-dev}
+            AXIOM_W_DEFAULT_VEHICLE: ${AXIOM_W_DEFAULT_VEHICLE:-2020_tesla_model_3}
+            AXIOM_W_DEFAULT_CYCLE: ${AXIOM_W_DEFAULT_CYCLE:-wltc}
+            BACKEND_HOST: 0.0.0.0
+            BACKEND_PORT: "8000"
+            BACKEND_LOG_LEVEL: info
+            # Optional Supabase pointer — fall back to a local-only demo if unset.
+            SUPABASE_URL: ${SUPABASE_URL:-}
+            SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY:-}
+            SUPABASE_POOLER_URL: ${SUPABASE_POOLER_URL:-}
+        ports:
+            - "8000:8000"
+        restart: unless-stopped
+
+    # Optional: self-hosted frontend — by default we use Vercel.
+    # frontend:
+    #     container_name: axiom-w-frontend
+    #     build:
+    #         context: ..
+    #         dockerfile: infra/docker/Dockerfile.frontend
+    #     ports:
+    #         - "5173:80"

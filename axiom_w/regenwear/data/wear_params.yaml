@@ -1,0 +1,23 @@
+# AXIOM-W RegenWear calibrated parameters.
+#
+# Calibrated against the synthetic WLTC-like cycle (duration=600 s, seed=42)
+# in axiom_w/regenwear/calibrate.py to land the cycle-mean at the JRC 2024
+# anchor of 110 mg/km/vehicle.
+#
+# Re-run via:  python -m axiom_w.regenwear.calibrate
+# (or via:     python -c "from axiom_w.regenwear.calibrate import calibrate_to_jrc; ...")
+#
+# Calibration RMSE:    0.31 mg/km (tolerance 5.0)
+# Cycle-mean achieved: 110.31 mg/km (target 110.00)
+# PM10 per-tyre band:  1.41 - 1.90 mg/km/tyre  (JRC anchor: 1.4 - 2.2)
+#
+# Patent-hygiene note: this YAML is the source-of-truth for claim 1's
+# "quantified technical effect" — see docs/IP_NOTES.md.
+
+k_w: 2.903291e-04
+slip_exponent: 1.2
+pm10_fraction: 0.060
+pm25_fraction_of_pm10: 0.40
+regen_weight_low: 0.85
+regen_weight_high: 1.15
+minimum_kappa: 1.0e-4

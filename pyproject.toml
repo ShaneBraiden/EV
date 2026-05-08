@@ -1,0 +1,218 @@
+[project]
+name = "axiom-w"
+version = "0.1.0-w1"
+description = "AXIOM-W — EV Wheel Intelligence: fused regen-aware tyre wear, active-aero MPC, per-tyre rolling-resistance estimation."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Wheels India Limited" },
+]
+keywords = ["ev", "tyre-wear", "mpc", "rolling-resistance", "fastsim", "pacejka"]
+classifiers = [
+    "Private :: Do Not Upload",
+    "Development Status :: 2 - Pre-Alpha",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+# Pinned to a working-set known to install on Windows + macOS + Linux.
+# Hard pins live in uv.lock; ranges below are advisory.
+dependencies = [
+    # Powertrain backbone
+    "fastsim>=2.1.0,<3.0",                     # NREL FASTSim-2 (BSD-3)
+
+    # Tyre forces
+    # Magic-Formula-89 is installed from PyPI mirror (mechmotum publishes it):
+    "magic-formula-mf-89>=1.0.0,<2.0",         # MIT — Pacejka MF-89
+
+    # MPC
+    "do-mpc>=5.0.0,<6.0",                      # LGPL-3 (linked, not modified)
+    "casadi>=3.6.0,<4.0",                      # LGPL-3
+    # IPOPT comes bundled in casadi wheels for win/mac/linux x86_64.
+
+    # Estimation
+    "filterpy>=1.4.5,<2.0",                    # MIT
+
+    # ML
+    "xgboost>=2.0.0,<3.0",                     # Apache-2.0
+    "scikit-learn>=1.4.0,<2.0",                # BSD-3
+
+    # Numerics
+    "numpy>=1.26,<3.0",
+    "scipy>=1.12,<2.0",
+    "pandas>=2.2,<3.0",
+    "matplotlib>=3.8,<4.0",                    # for results/figures only
+
+    # Backend
+    "fastapi>=0.110,<1.0",
+    "uvicorn[standard]>=0.27,<1.0",
+    "asyncpg>=0.29,<1.0",
+    "supabase>=2.4.0,<3.0",                    # supabase-py
+    "pydantic>=2.6,<3.0",
+    "pydantic-settings>=2.2,<3.0",
+    "httpx>=0.27,<1.0",
+
+    # CLI / utilities
+    "typer>=0.12,<1.0",
+    "rich>=13.7,<15.0",
+    "python-dotenv>=1.0,<2.0",
+    "orjson>=3.9,<4.0",
+]
+
+[project.optional-dependencies]
+demo = [
+    # Pulled in for `make demo` only — kept thin to keep the demo image small.
+    "uvicorn[standard]>=0.27,<1.0",
+]
+dashboard = [
+    # Streamlit engineering-view dashboard. Optional; runtime only.
+    "streamlit>=1.36,<2.0",
+]
+ml = [
+    # Notebooks + training
+    "jupyterlab>=4.0,<5.0",
+    "nbstripout>=0.7,<1.0",
+    "seaborn>=0.13,<1.0",
+    "tqdm>=4.66,<5.0",
+]
+backend = [
+    "gunicorn>=21.2,<24.0",
+]
+dev = [
+    "pytest>=8.0,<9.0",
+    "pytest-asyncio>=0.23,<1.0",
+    "pytest-cov>=4.1,<7.0",
+    "pytest-xdist>=3.5,<4.0",
+    "ruff>=0.4,<1.0",
+    "mypy>=1.9,<2.0",
+    "types-PyYAML>=6.0,<7.0",
+    "ipython>=8.20,<9.0",
+]
+
+[project.scripts]
+axiom-w = "axiom_w.cli.run_demo:app"
+axiom-w-local = "axiom_w.cli.local_demo:app"
+axiom-w-replay = "axiom_w.cli.make_replay:app"
+
+# [project.urls] — populate with the actual remote once the team's git
+# hosting is decided. Project URLs are not required for the local
+# package build.
+
+# ---------------------------------------------------------------------------
+# Build system
+# ---------------------------------------------------------------------------
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["axiom_w"]
+
+# ---------------------------------------------------------------------------
+# uv (Astral)
+# ---------------------------------------------------------------------------
+[tool.uv]
+dev-dependencies = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+package = true
+
+# ---------------------------------------------------------------------------
+# Ruff
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [
+    "ml/notebooks",
+    "experiments",
+    "results",
+    "pitch",
+    ".venv",
+    "build",
+    "dist",
+]
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W",   # pycodestyle / pyflakes
+    "I",             # isort
+    "B",             # bugbear
+    "UP",            # pyupgrade
+    "SIM",           # simplify
+    "RUF",           # ruff-specific
+    "N",             # pep8-naming
+    "C4",            # comprehensions
+    "PIE",           # misc
+    "PT",            # pytest style
+]
+ignore = [
+    "E501",          # handled by formatter
+    "B008",          # FastAPI Depends(...) idiom
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "PT004"]
+"axiom_w/cli/**" = ["B008"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+# ---------------------------------------------------------------------------
+# pytest
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "-q",
+]
+testpaths = ["tests", "axiom_w"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = [
+    "slow: tests that take > 1 s (deselect with -m 'not slow')",
+    "integration: requires Supabase / network",
+    "mpc: exercises the do-mpc solver",
+]
+asyncio_mode = "auto"
+
+# ---------------------------------------------------------------------------
+# Coverage
+# ---------------------------------------------------------------------------
+[tool.coverage.run]
+source = ["axiom_w"]
+branch = true
+omit = [
+    "axiom_w/cli/*",
+    "**/__init__.py",
+]
+
+[tool.coverage.report]
+fail_under = 60          # enforced from W4 mid-checkpoint onward
+show_missing = true
+skip_covered = false
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]
+
+# ---------------------------------------------------------------------------
+# mypy
+# ---------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.11"
+strict = false           # tighten as W2/W3 modules stabilise
+warn_unused_ignores = true
+warn_redundant_casts = true
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]

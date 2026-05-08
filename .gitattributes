@@ -1,0 +1,58 @@
+# Auto-detect text files and normalise line endings
+* text=auto eol=lf
+
+# Force LF for shell scripts and config files (Windows/macOS/Linux mixed team)
+*.sh           text eol=lf
+*.bash         text eol=lf
+*.py           text eol=lf
+*.ts           text eol=lf
+*.tsx          text eol=lf
+*.js           text eol=lf
+*.jsx          text eol=lf
+*.json         text eol=lf
+*.yml          text eol=lf
+*.yaml         text eol=lf
+*.toml         text eol=lf
+*.md           text eol=lf
+*.sql          text eol=lf
+Makefile       text eol=lf
+Dockerfile*    text eol=lf
+
+# Force CRLF for Windows-only files
+*.ps1          text eol=crlf
+*.bat          text eol=crlf
+*.cmd          text eol=crlf
+
+# Mark binary files explicitly so git doesn't try to diff them
+*.png          binary
+*.jpg          binary
+*.jpeg         binary
+*.gif          binary
+*.ico          binary
+*.pdf          binary
+*.mp4          binary
+*.mov          binary
+*.mp3          binary
+*.wav          binary
+*.zip          binary
+*.gz           binary
+*.tar          binary
+*.parquet      binary
+*.h5           binary
+*.hdf5         binary
+*.feather      binary
+*.apk          binary
+*.aab          binary
+*.jks          binary
+*.keystore     binary
+
+# Notebooks: treat as text (nbstripout strips outputs pre-commit)
+*.ipynb        text eol=lf
+
+# CSV cycle files are reference data, keep them text
+axiom_w/drivecycles/*.csv text eol=lf
+
+# Lockfiles are text but should not be auto-merged
+uv.lock        text eol=lf -merge
+pnpm-lock.yaml text eol=lf -merge
+gradle.lockfile text eol=lf -merge

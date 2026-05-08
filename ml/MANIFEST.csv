@@ -1,0 +1,7 @@
+path,sha256,bytes,description,since
+ml/datasets/regenwear_synthetic.parquet,,, "RegenWear synthetic training set; W2-A2.7", W2
+ml/datasets/cd_surrogate.parquet,,, "Active-grille-shutter Cd surrogate training set; W2-A2.7", W2
+ml/datasets/ampc_distill.parquet,,, "AMPC distillation samples; W3-A3.5", W3
+ml/models/cd_xgb.json,,, "XGBoost Cd surrogate; W3-A3.1", W3
+ml/models/ampc_mlp.pkl,,, "sklearn MLPRegressor for ApproxMPC; W3-A3.5", W3
+results/replay/wltc_90s.jsonl,,, "Deterministic 90 s WLTC replay; W5-A5.6", W5

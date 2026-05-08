@@ -1,0 +1,48 @@
+# AXIOM-W demo image — Python sim + FastAPI in one container.
+# Multi-stage build; tightened to < 400 MB target in W6-A6.2.
+
+FROM python:3.11-slim AS base
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    UV_LINK_MODE=copy \
+    UV_SYSTEM_PYTHON=1
+
+# Build deps for FASTSim, casadi, xgboost, etc.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential \
+        curl \
+        git \
+        libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install uv (Astral) for fast resolves
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh \
+    && ln -s /root/.local/bin/uv /usr/local/bin/uv
+
+WORKDIR /app
+
+# Copy lockfiles first to maximise cache hits on dependency resolves.
+COPY pyproject.toml uv.lock /app/
+
+# Install the demo extra (uvicorn[standard]) plus the runtime deps.
+RUN uv sync --frozen --no-dev --extra demo --extra backend
+
+# Now copy the source.
+COPY axiom_w /app/axiom_w
+COPY backend /app/backend
+COPY ml /app/ml
+
+# Optional: copy the deterministic replay so the demo works without Supabase
+COPY results /app/results
+
+ENV PATH="/app/.venv/bin:${PATH}"
+
+EXPOSE 8000
+
+# Healthcheck — `make demo` waits for /healthz to come up.
+HEALTHCHECK --interval=10s --timeout=5s --start-period=10s --retries=3 \
+    CMD curl -fsS http://localhost:8000/healthz || exit 1
+
+CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
